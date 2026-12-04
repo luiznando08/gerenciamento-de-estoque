@@ -64,9 +64,6 @@ public class Produto {
     }
 
     public void setDescricao(String descricao) {
-        if (descricao == null || descricao.isBlank()){
-            throw new IllegalArgumentException("A descriçao nao pode ser vazio ou conter apenas espaços");
-        }
         descricao = descricao.trim();
         int tamanho = descricao.length();
         if (tamanho > 255){
@@ -101,8 +98,8 @@ public class Produto {
     }
 
     public void setQuantidade(Integer quantidade) {
-        if (quantidade <= 0){
-            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
+        if (quantidade < 0){
+            throw new IllegalArgumentException("A quantidade nao pode ser numero negativo..");
         }
         this.quantidade = quantidade;
     }
@@ -113,8 +110,8 @@ public class Produto {
     }
 
     public void setEstoqueMinimo(Integer estoqueMinimo) {
-        if (estoqueMinimo <= 0){
-            throw new IllegalArgumentException("A quantidade do estoque deve ser maior que zero.");
+        if (estoqueMinimo < 0){
+            throw new IllegalArgumentException("A quantidade do estoque nao pode ser numero negativo.");
         }this.estoqueMinimo = estoqueMinimo;
     }
 
